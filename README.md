@@ -4,6 +4,17 @@ Sound est un lecteur de musique pour Android. Il lit les fichiers audio déjà s
 
 [**Télécharger Sound pour Android**](https://github.com/Nolanndch/Sound/releases/latest/download/Sound.apk) · [Voir les versions et les nouveautés](https://github.com/Nolanndch/Sound/releases)
 
+## Aperçu
+
+<p>
+  <img src="docs/media/sound-lecteur.png" alt="Lecteur Sound avec la pochette en plein écran et les commandes en verre" width="270">
+  <img src="docs/media/sound-playlist.png" alt="Playlist Sound avec une mosaïque de pochettes et le titre en cours" width="270">
+</p>
+
+### Démo vidéo
+
+Le mini-lecteur suit les gestes et réfracte les couleurs des cartes qui défilent dessous.
+
 ## Installation
 
 Il te faut un téléphone sous **Android 10 ou plus récent**.
