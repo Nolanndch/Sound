@@ -15,6 +15,8 @@ Sound est un lecteur de musique pour Android. Il lit les fichiers audio déjà s
 
 Le mini-lecteur suit les gestes et réfracte les couleurs des cartes qui défilent dessous.
 
+https://github.com/user-attachments/assets/68053bc4-9dda-4008-a7c2-a3f7aa9d4898
+
 ## Installation
 
 Il te faut un téléphone sous **Android 10 ou plus récent**.
