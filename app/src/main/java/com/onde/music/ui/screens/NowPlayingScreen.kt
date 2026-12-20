@@ -119,14 +119,14 @@ fun NowPlayingScreen() {
             }
             Box(Modifier.matchParentSize().background(Brush.verticalGradient(0f to Bg.copy(alpha = 0.40f), 0.45f to Bg.copy(alpha = 0.15f), 1f to Bg)))
         }
-        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 14.dp)) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 16.dp)) {
             Row(Modifier.fillMaxWidth().heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
                 GlassIconButton(onClick = { app.nowPlaying = false }, tint = glassTint, modifier = Modifier.size(44.dp)) {
-                    Icon(Icons.Rounded.KeyboardArrowDown, "Réduire le lecteur", Modifier.size(27.dp))
+                    Icon(Icons.Rounded.KeyboardArrowDown, "Réduire le lecteur", Modifier.size(28.dp))
                 }
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("EN LECTURE", style = MaterialTheme.typography.labelSmall, letterSpacing = 2.sp, color = Color.White.copy(alpha = 0.7f))
-                    Text(source.ifBlank { "Ta bibliothèque" }, Modifier.padding(horizontal = 10.dp), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(source.ifBlank { "Ta bibliothèque" }, Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 Box {
                     GlassIconButton(onClick = { menu = true }, tint = glassTint, modifier = Modifier.size(44.dp)) {
@@ -183,13 +183,13 @@ fun NowPlayingScreen() {
                                 scaleX = scale; scaleY = scale
                                 alpha = 1f - (abs(offset.value) / 1400f).coerceAtMost(0.5f)
                             }
-                            .shadow(22.dp, shape)
+                            .shadow(24.dp, shape)
                             .liquidGlass(shape, glassTint, raised = true)
                             .padding(2.dp)
                     ) {
                         AnimatedContent(
                             targetState = PlayerCover(ps.mediaId, ps.artUri, ps.album.ifBlank { ps.title }, ps.currentIndex),
-                            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(26.dp)),
+                            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(24.dp)),
                             transitionSpec = {
                                 val direction = if (targetState.index >= initialState.index) 1 else -1
                                 (slideInHorizontally(spring(dampingRatio = 0.64f, stiffness = 235f)) { it / 2 * direction } +
@@ -203,7 +203,7 @@ fun NowPlayingScreen() {
                     }
                 }
                 val controls: @Composable (Modifier) -> Unit = { modifier ->
-                  Column(modifier.liquidGlass(RoundedCornerShape(30.dp), glassTint, artwork = glassArtwork).padding(horizontal = 12.dp, vertical = 10.dp)) {
+                  Column(modifier.liquidGlass(RoundedCornerShape(32.dp), glassTint, artwork = glassArtwork).padding(horizontal = 12.dp, vertical = 12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(ps.title, style = MaterialTheme.typography.headlineSmall, maxLines = 1, modifier = Modifier.basicMarquee())
@@ -224,13 +224,13 @@ fun NowPlayingScreen() {
                                     if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                                     if (liked) "Retirer des favoris" else "Ajouter aux favoris",
                                     tint = if (liked) MaterialTheme.colorScheme.primary else Color.White,
-                                    modifier = Modifier.size(30.dp).graphicsLayer { scaleX = heart; scaleY = heart },
+                                    modifier = Modifier.size(32.dp).graphicsLayer { scaleX = heart; scaleY = heart },
                                 )
                             }
                         }
                     }
 
-                    Spacer(Modifier.height(5.dp))
+                    Spacer(Modifier.height(4.dp))
                     SeekBar(
                         progress = if (dur > 0) pos.toFloat() / dur else 0f,
                         onSeek = { f -> app.player.seekTo((f * dur).toLong()) },
@@ -243,7 +243,7 @@ fun NowPlayingScreen() {
                         Text("-" + formatDuration((dur - shownPos).coerceAtLeast(0)), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.7f))
                     }
 
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         ToggleIcon(Icons.Rounded.Shuffle, "Aléatoire", ps.shuffle, glassTint) { app.player.toggleShuffle() }
                         GlassIconButton(onClick = { app.player.prev() }, tint = glassTint, modifier = Modifier.size(46.dp)) {
@@ -254,7 +254,7 @@ fun NowPlayingScreen() {
                             modifier = Modifier.size(64.dp), raised = true,
                         ) {
                             Icon(if (ps.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                if (ps.isPlaying) "Pause" else "Lecture", tint = Color.White, modifier = Modifier.size(34.dp))
+                                if (ps.isPlaying) "Pause" else "Lecture", tint = Color.White, modifier = Modifier.size(32.dp))
                         }
                         GlassIconButton(onClick = { app.player.next() }, tint = glassTint, modifier = Modifier.size(46.dp)) {
                             Icon(Icons.Rounded.SkipNext, "Suivant", Modifier.size(28.dp))
@@ -269,7 +269,7 @@ fun NowPlayingScreen() {
                         }
                     }
 
-                    Spacer(Modifier.height(9.dp))
+                    Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         PlayerAction(
                             label = if (showLyrics) "Pochette" else "Paroles", icon = Icons.Rounded.Lyrics,
@@ -284,20 +284,20 @@ fun NowPlayingScreen() {
                     if (sleepEnd != null || sleepTrack) {
                         TextButton(onClick = { showSleep = true }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                             Icon(Icons.Rounded.Bedtime, "Minuteur", Modifier.size(16.dp))
-                            Spacer(Modifier.width(6.dp))
+                            Spacer(Modifier.width(8.dp))
                             Text(sleepEnd?.let { formatDuration((it - now).coerceAtLeast(0)) } ?: "Fin du titre")
                         }
                     }
                   }
                 }
                 if (wide) {
-                    Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterHorizontally)) {
+                    Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)) {
                         if (showLyrics) LyricsPane(song, Modifier.weight(1f).fillMaxHeight())
                         else artBlock(minOf(panelHeight, panelWidth * 0.42f, 450.dp))
                         Column(Modifier.weight(1f, fill = false).widthIn(max = 520.dp).verticalScroll(rememberScrollState())) { controls(Modifier.fillMaxWidth()) }
                     }
                 } else {
-                    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         BoxWithConstraints(Modifier.weight(1f).widthIn(max = 480.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
                             val artSize = minOf(maxWidth - 8.dp, maxHeight - 4.dp).coerceAtLeast(0.dp)
                             AnimatedContent(
@@ -328,7 +328,7 @@ fun NowPlayingScreen() {
 private fun ToggleIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, active: Boolean, tint: Color, onClick: () -> Unit) {
     val accent = MaterialTheme.colorScheme.primary
     GlassIconButton(onClick = onClick, tint = if (active) accent else tint, modifier = Modifier.size(44.dp)) {
-        Icon(icon, label, tint = if (active) accent else Color.White.copy(alpha = 0.9f), modifier = Modifier.size(21.dp))
+        Icon(icon, label, tint = if (active) accent else Color.White.copy(alpha = 0.9f), modifier = Modifier.size(20.dp))
     }
 }
 
@@ -340,10 +340,10 @@ private fun PlayerAction(label: String, icon: ImageVector, tint: Color, modifier
         modifier = modifier.heightIn(min = 44.dp).glassBounce(press, compression = 0.09f, shape = CircleShape).liquidGlass(CircleShape, tint),
         interactionSource = press.interactions,
         colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
-        contentPadding = PaddingValues(horizontal = 5.dp),
+        contentPadding = PaddingValues(horizontal = 4.dp),
     ) {
-        Icon(icon, null, Modifier.size(18.dp))
-        Spacer(Modifier.width(5.dp))
+        Icon(icon, null, Modifier.size(16.dp))
+        Spacer(Modifier.width(4.dp))
         Text(label, style = MaterialTheme.typography.labelMedium)
     }
 }

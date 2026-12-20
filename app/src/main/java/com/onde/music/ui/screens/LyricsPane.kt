@@ -86,18 +86,18 @@ fun LyricsPane(song: Song?, modifier: Modifier = Modifier) {
                 Icon(Icons.Rounded.Lyrics, null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(44.dp))
                 Spacer(Modifier.height(12.dp))
                 Text("Pas de paroles pour ce titre", style = MaterialTheme.typography.titleMedium, color = Color.White)
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(8.dp))
                 Text(
                     "Sound lit les paroles intégrées aux MP3 et les fichiers .lrc (synchronisés).",
                     style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.7f), textAlign = TextAlign.Center,
                 )
                 Spacer(Modifier.height(16.dp))
                 FilledTonalButton(onClick = { pickLrc.launch(arrayOf("*/*")) }, enabled = song != null, shape = CircleShape) {
-                    Icon(Icons.Rounded.UploadFile, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Importer un .lrc pour ce titre")
+                    Icon(Icons.Rounded.UploadFile, null, Modifier.size(16.dp)); Spacer(Modifier.width(8.dp)); Text("Importer un .lrc pour ce titre")
                 }
                 Spacer(Modifier.height(8.dp))
                 TextButton(onClick = { pickFolder.launch(null) }) {
-                    Icon(Icons.Rounded.FolderOpen, null, Modifier.size(18.dp), tint = Color.White)
+                    Icon(Icons.Rounded.FolderOpen, null, Modifier.size(16.dp), tint = Color.White)
                     Spacer(Modifier.width(8.dp))
                     Text(if (folder == null) "Choisir mon dossier de .lrc" else "Changer de dossier de .lrc", color = Color.White)
                 }

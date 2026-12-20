@@ -38,14 +38,14 @@ import com.onde.music.R
 @Composable
 private fun Group(title: String, content: @Composable ColumnScope.() -> Unit) {
     Text(title.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.2.sp,
-        modifier = Modifier.padding(start = 20.dp, top = 22.dp, bottom = 8.dp))
-    Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Surface1), content = content)
+        modifier = Modifier.padding(start = 20.dp, top = 24.dp, bottom = 8.dp))
+    Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Surface1), content = content)
 }
 
 @Composable
 private fun SRow(icon: ImageVector, title: String, sub: String? = null, danger: Boolean = false, onClick: (() -> Unit)? = null, trailing: (@Composable () -> Unit)? = null) {
     val c = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-    Row(Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(horizontal = 16.dp, vertical = 14.dp),
+    Row(Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Icon(icon, null, tint = if (danger) c else MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.width(16.dp))
@@ -93,7 +93,7 @@ fun SettingsScreen(pad: PaddingValues) {
         item { TopBar("Réglages", onBack = { app.back() }) }
         item {
             Group("Apparence") {
-                Text("Couleur d'accent", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp, top = 14.dp))
+                Text("Couleur d'accent", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp, top = 16.dp))
                 if (android.os.Build.VERSION.SDK_INT >= 31) Text(
                     "Le premier choix reprend les couleurs de ton fond d'écran (Material You).",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -103,7 +103,7 @@ fun SettingsScreen(pad: PaddingValues) {
                     if (android.os.Build.VERSION.SDK_INT >= 31) {
                         val dyn = androidx.compose.material3.dynamicDarkColorScheme(androidx.compose.ui.platform.LocalContext.current)
                         val on = accent == DYNAMIC_ACCENT
-                        Box(Modifier.size(38.dp).clip(CircleShape)
+                        Box(Modifier.size(48.dp).clip(CircleShape)
                             .background(androidx.compose.ui.graphics.Brush.sweepGradient(listOf(dyn.primary, dyn.tertiary, dyn.secondary, dyn.primary)))
                             .border(if (on) 3.dp else 0.dp, Color.White, CircleShape).clickable { s.setAccent(DYNAMIC_ACCENT) },
                             contentAlignment = Alignment.Center) {
@@ -111,7 +111,7 @@ fun SettingsScreen(pad: PaddingValues) {
                         }
                     }
                     Accents.forEachIndexed { i, a ->
-                        Box(Modifier.size(38.dp).clip(CircleShape).background(a.color)
+                        Box(Modifier.size(48.dp).clip(CircleShape).background(a.color)
                             .border(if (i == accent) 3.dp else 0.dp, Color.White, CircleShape).clickable { s.setAccent(i) },
                             contentAlignment = Alignment.Center) { if (i == accent) Icon(Icons.Rounded.Check, a.name, tint = Color.Black) }
                     }
@@ -120,7 +120,7 @@ fun SettingsScreen(pad: PaddingValues) {
         }
         item {
             Group("Bibliothèque") {
-                Text("Durée minimale des titres", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp, top = 14.dp))
+                Text("Durée minimale des titres", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp, top = 16.dp))
                 FlowRow(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(0 to "Aucune", 10 to "10 s", 30 to "30 s", 60 to "1 min", 120 to "2 min").forEach { (v, l) ->
                         Pill(l, v == minDur, { s.setMinDuration(v); app.repo.refresh() })
@@ -179,7 +179,7 @@ fun SettingsScreen(pad: PaddingValues) {
         }
         item {
             Group("Statistiques") {
-                Text("Objectif hebdomadaire : $goal h", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp, top = 14.dp))
+                Text("Objectif hebdomadaire : $goal h", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp, top = 16.dp))
                 Slider(value = goal.toFloat(), onValueChange = { s.setWeeklyGoal(kotlin.math.round(it).toInt()) }, valueRange = 1f..40f, steps = 38, modifier = Modifier.padding(horizontal = 16.dp))
                 SRow(Icons.Rounded.History, "Historique d'écoute", onClick = { app.open(Screen.History) })
                 SRow(Icons.Rounded.DeleteSweep, "Effacer l'historique", danger = true, onClick = { clear = true })

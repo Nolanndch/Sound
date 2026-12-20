@@ -43,7 +43,7 @@ fun LibraryScreen(pad: PaddingValues) {
     val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize()) {
         TopBar("Bibliothèque", big = true) {
-            if (scanning) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+            if (scanning) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
             IconButton(onClick = { app.repo.refresh(); app.toast("Analyse de la bibliothèque…") }) { Icon(Icons.Rounded.Refresh, "Rescanner") }
             IconButton(onClick = { app.open(Screen.Settings) }) { Icon(Icons.Rounded.Settings, "Réglages") }
         }
@@ -87,7 +87,7 @@ private fun SongsTab(lib: Library, pad: PaddingValues) {
                     Text(songsSummary(songs.size, total), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                     Box {
                         TextButton(onClick = { sortMenu = true }) {
-                            Icon(Icons.AutoMirrored.Rounded.Sort, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(SORT_LABELS[sort])
+                            Icon(Icons.AutoMirrored.Rounded.Sort, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(SORT_LABELS[sort])
                         }
                         DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
                             SORT_LABELS.forEachIndexed { i, l ->
@@ -108,7 +108,7 @@ private fun SongsTab(lib: Library, pad: PaddingValues) {
                     s, s.id == ps.songId, ps.isPlaying,
                     onClick = { app.player.play(songs, i, null, "Tous les titres") },
                     onMore = { app.openSongMenu(s) },
-                    modifier = if (sort == 0 && songs.size > 40) Modifier.padding(end = 18.dp) else Modifier,
+                    modifier = if (sort == 0 && songs.size > 40) Modifier.padding(end = 16.dp) else Modifier,
                 )
             }
         }
@@ -131,8 +131,8 @@ private fun AlbumsTab(lib: Library, pad: PaddingValues) {
         columns = GridCells.Adaptive(150.dp),
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = pad.calculateBottomPadding() + 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         items(lib.albums, key = { it.id }) { a -> AlbumCard(a, Modifier.fillMaxWidth()) { app.open(Screen.AlbumS(a.id)) } }
     }
@@ -160,7 +160,7 @@ private fun FoldersTab(lib: Library, pad: PaddingValues) {
                 Box(Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)).background(Surface2), contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.Folder, null, tint = MaterialTheme.colorScheme.primary)
                 }
-                Spacer(Modifier.width(14.dp))
+                Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f)) {
                     Text(f.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(prettyPath(f.path), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -193,8 +193,8 @@ private fun GenresTab(lib: Library, pad: PaddingValues) {
 @Composable
 fun GenreTile(g: Genre, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Box(
-        modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(14.dp)).background(genreColor(g.name))
-            .clickable(onClick = onClick).padding(14.dp)
+        modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(16.dp)).background(genreColor(g.name))
+            .clickable(onClick = onClick).padding(16.dp)
     ) {
         Text(g.name, style = MaterialTheme.typography.titleLarge, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(plural(g.songs.size, "titre"), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.align(Alignment.BottomStart))

@@ -55,7 +55,7 @@ fun AlbumScreen(id: Long, pad: PaddingValues) {
         item {
             CollectionHeader(
                 album.title, album.artist, color,
-                art = { Artwork(album.art, album.title, Modifier.size(232.dp).shadow(24.dp, RoundedCornerShape(14.dp)), RoundedCornerShape(14.dp), px = 720) },
+                art = { Artwork(album.art, album.title, Modifier.size(232.dp).shadow(24.dp, RoundedCornerShape(16.dp)), RoundedCornerShape(16.dp), px = 720) },
                 onSubtitleClick = { app.open(Screen.ArtistS(album.artist)) },
                 meta = listOfNotNull("Album", album.year.takeIf { it > 0 }?.toString(), songsSummary(album.songs.size, album.duration)).joinToString(" · "),
             )
@@ -66,7 +66,7 @@ fun AlbumScreen(id: Long, pad: PaddingValues) {
         if (more.isNotEmpty()) {
             item { SectionTitle("Plus de ${album.artist}") }
             item {
-                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     items(more, key = { it.id }) { a -> AlbumCard(a, Modifier.width(150.dp)) { app.open(Screen.AlbumS(a.id)) } }
                 }
             }
@@ -108,7 +108,7 @@ fun ArtistScreen(name: String, pad: PaddingValues) {
         if (artist.albums.isNotEmpty()) {
             item { SectionTitle("Albums") }
             item {
-                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     items(artist.albums, key = { it.id }) { a -> AlbumCard(a, Modifier.width(150.dp)) { app.open(Screen.AlbumS(a.id)) } }
                 }
             }
@@ -134,7 +134,7 @@ fun FolderScreen(path: String, pad: PaddingValues) {
                 Modifier.size(180.dp).shadow(20.dp, RoundedCornerShape(28.dp)).clip(RoundedCornerShape(28.dp))
                     .background(Brush.linearGradient(listOf(c, c.copy(alpha = 0.4f)))),
                 contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Rounded.Folder, null, tint = Color.White, modifier = Modifier.size(84.dp)) }
+            ) { Icon(Icons.Rounded.Folder, null, tint = Color.White, modifier = Modifier.size(80.dp)) }
         },
         menu = { close ->
             DropdownMenuItem(
@@ -226,7 +226,7 @@ fun PlaylistsScreen(pad: PaddingValues) {
             PlaylistListRow(
                 title = p.name, subtitle = songsSummary(songs.size, duration), tint = MaterialTheme.colorScheme.primary,
                 onClick = { app.open(Screen.PlaylistDetail(p.id)) },
-                artwork = { Collage(songs, p.name, Modifier.size(56.dp), RoundedCornerShape(14.dp), 160) },
+                artwork = { Collage(songs, p.name, Modifier.size(56.dp), RoundedCornerShape(16.dp), 160) },
             ) {
                 IconButton(onClick = { menuFor = p }, modifier = Modifier.size(44.dp)) {
                     Icon(Icons.Rounded.MoreVert, "Options de ${p.name}", tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -270,7 +270,7 @@ private fun SmartRow(kind: SmartKind, subtitle: String) {
     val app = LocalApp.current
     val tint = remember(kind) { kind.colors().first() }
     PlaylistListRow(kind.title, subtitle, tint, { app.open(Screen.SmartS(kind)) }, artwork = {
-        SmartIcon(kind, 56.dp, 14.dp)
+        SmartIcon(kind, 56.dp, 16.dp)
     }) {
         Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -288,9 +288,9 @@ private fun PlaylistListRow(
     val shape = RoundedCornerShape(20.dp)
     val surface = remember(tint) { Brush.horizontalGradient(listOf(tint.copy(alpha = 0.19f).compositeOver(Surface1), Surface1)) }
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp).clip(shape).background(surface)
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(shape).background(surface)
             .border(1.dp, tint.copy(alpha = 0.19f), shape).clickable(onClick = onClick)
-            .heightIn(min = 70.dp).padding(start = 8.dp, end = 8.dp, top = 7.dp, bottom = 7.dp),
+            .heightIn(min = 70.dp).padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         artwork()
@@ -331,7 +331,7 @@ fun PlaylistScreen(id: Long, pad: PaddingValues) {
         item {
             CollectionHeader(
                 pl.name, "Playlist", color,
-                art = { Box(Modifier.shadow(24.dp, RoundedCornerShape(14.dp))) { Collage(songs, pl.name, Modifier.size(220.dp), RoundedCornerShape(14.dp), 600) } },
+                art = { Box(Modifier.shadow(24.dp, RoundedCornerShape(16.dp))) { Collage(songs, pl.name, Modifier.size(220.dp), RoundedCornerShape(16.dp), 600) } },
                 meta = songsSummary(songs.size, songs.sumOf { it.duration }),
                 menu = { close ->
                     DropdownMenuItem(text = { Text("Renommer") }, leadingIcon = { Icon(Icons.Rounded.Edit, null) }, onClick = { close(); renaming = true })
@@ -356,7 +356,7 @@ fun PlaylistScreen(id: Long, pad: PaddingValues) {
             val (pos, s) = entries[idx]
             if (edit) {
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Artwork(s.uri, s.album, Modifier.size(44.dp), RoundedCornerShape(6.dp), px = 160)
+                    Artwork(s.uri, s.album, Modifier.size(44.dp), RoundedCornerShape(8.dp), px = 160)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(s.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
