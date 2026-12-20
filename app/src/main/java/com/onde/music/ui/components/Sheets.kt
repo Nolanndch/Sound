@@ -44,11 +44,11 @@ import kotlin.math.roundToInt
 @Composable
 fun MenuRow(icon: ImageVector, text: String, onClick: () -> Unit, tint: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onSurface) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 24.dp, vertical = 14.dp),
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 24.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, null, tint = tint.copy(alpha = 0.85f))
-        Spacer(Modifier.width(18.dp))
+        Spacer(Modifier.width(16.dp))
         Text(text, style = MaterialTheme.typography.bodyLarge, color = tint)
     }
 }
@@ -78,13 +78,13 @@ fun SongMenuSheet(song: Song, playlistCtx: Pair<Long, Int>?, onDismiss: () -> Un
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Surface1) {
         Row(Modifier.padding(horizontal = 24.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Artwork(song.uri, song.album, Modifier.size(56.dp), RoundedCornerShape(8.dp), px = 160)
-            Spacer(Modifier.width(14.dp))
+            Spacer(Modifier.width(16.dp))
             Column {
                 Text(song.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text("${song.artist} · ${song.album}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(Modifier.padding(vertical = 12.dp), color = MaterialTheme.colorScheme.outlineVariant)
         MenuRow(Icons.AutoMirrored.Rounded.PlaylistPlay, "Lire ensuite", {
             onDismiss(); app.player.playNext(listOf(song)); app.toast("« ${song.title} » sera lu ensuite")
         })
@@ -128,7 +128,7 @@ fun AddToPlaylistDialog(songs: List<Song>, onDismiss: () -> Unit) {
             LazyColumn(Modifier.heightIn(max = 400.dp)) {
                 item {
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { creating = true }.padding(vertical = 8.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { creating = true }.padding(vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(Modifier.size(48.dp).clip(RoundedCornerShape(8.dp)).background(Surface3), contentAlignment = Alignment.Center) {
@@ -141,7 +141,7 @@ fun AddToPlaylistDialog(songs: List<Song>, onDismiss: () -> Unit) {
                 items(playlists, key = { it.id }) { p ->
                     val pSongs = remember(p, lib) { p.songIds.take(12).mapNotNull { lib.byId[it] } }
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable {
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable {
                             app.repo.addToPlaylist(p.id, songs.map { it.id }) { n ->
                                 app.toast(if (n == 0) "Déjà dans « ${p.name} »" else "Ajouté à « ${p.name} »")
                             }
@@ -232,7 +232,7 @@ fun SongInfoDialog(song: Song, onDismiss: () -> Unit) {
 
 @Composable
 private fun InfoLine(label: String, value: String) {
-    Column(Modifier.padding(vertical = 5.dp)) {
+    Column(Modifier.padding(vertical = 4.dp)) {
         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(value, style = MaterialTheme.typography.bodyMedium)
     }
@@ -265,10 +265,10 @@ fun SongPickerSheet(existing: Set<Long>, onDismiss: () -> Unit, onAdd: (List<Lon
                 Row(
                     Modifier.fillMaxWidth().alpha(if (already) 0.45f else 1f)
                         .clickable(enabled = !already) { if (checked) selected.remove(s.id) else selected.add(s.id) }
-                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Artwork(s.uri, s.album, Modifier.size(44.dp), RoundedCornerShape(6.dp), px = 160)
+                    Artwork(s.uri, s.album, Modifier.size(44.dp), RoundedCornerShape(8.dp), px = 160)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(s.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -312,12 +312,12 @@ fun QueueSheet(onDismiss: () -> Unit) {
                         .background(if (current) accent.copy(alpha = 0.16f).compositeOver(Surface2) else Surface2)
                         .then(if (current) Modifier.border(1.dp, accent.copy(alpha = 0.24f), shape) else Modifier)
                         .clickable { app.player.skipTo(i) }
-                        .padding(start = 8.dp, end = 4.dp, top = 5.dp, bottom = 5.dp),
+                        .padding(start = 8.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(Modifier.size(46.dp).alpha(if (i < ps.currentIndex) 0.64f else 1f)) {
-                        Artwork(e.uri, e.title, Modifier.fillMaxSize(), RoundedCornerShape(10.dp), px = 160)
-                        if (current) Box(Modifier.matchParentSize().clip(RoundedCornerShape(10.dp)).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
+                        Artwork(e.uri, e.title, Modifier.fillMaxSize(), RoundedCornerShape(12.dp), px = 160)
+                        if (current) Box(Modifier.matchParentSize().clip(RoundedCornerShape(12.dp)).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
                             PlaybackPulse(ps.isPlaying, Modifier.size(20.dp), Color.White)
                         }
                     }
@@ -327,9 +327,9 @@ fun QueueSheet(onDismiss: () -> Unit) {
                         Text(e.artist, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     if (!current) {
-                        IconButton(onClick = { app.player.move(i, i - 1) }, enabled = i > 0, modifier = Modifier.size(36.dp)) { Icon(Icons.Rounded.KeyboardArrowUp, "Monter") }
-                        IconButton(onClick = { app.player.move(i, i + 1) }, enabled = i < ps.queue.lastIndex, modifier = Modifier.size(36.dp)) { Icon(Icons.Rounded.KeyboardArrowDown, "Descendre") }
-                        IconButton(onClick = { app.player.removeAt(i) }, modifier = Modifier.size(36.dp)) { Icon(Icons.Rounded.Close, "Retirer") }
+                        IconButton(onClick = { app.player.move(i, i - 1) }, enabled = i > 0) { Icon(Icons.Rounded.KeyboardArrowUp, "Monter") }
+                        IconButton(onClick = { app.player.move(i, i + 1) }, enabled = i < ps.queue.lastIndex) { Icon(Icons.Rounded.KeyboardArrowDown, "Descendre") }
+                        IconButton(onClick = { app.player.removeAt(i) }) { Icon(Icons.Rounded.Close, "Retirer") }
                     }
                 }
             }

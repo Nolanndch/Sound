@@ -71,7 +71,7 @@ fun SearchScreen(pad: PaddingValues) {
                 item { SectionTitle("Parcourir par genre") }
                 lib.genres.take(16).chunked(2).forEach { row ->
                     item {
-                        Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             row.forEach { g -> GenreTile(g, Modifier.weight(1f)) { app.open(Screen.GenreS(g.name)) } }
                             if (row.size == 1) Spacer(Modifier.weight(1f))
                         }
@@ -82,11 +82,11 @@ fun SearchScreen(pad: PaddingValues) {
                 item { SectionTitle("Parcourir par dossier") }
                 items(lib.folders.sortedByDescending { it.songs.size }.take(8), key = { "f" + it.path }) { f ->
                     Row(
-                        Modifier.fillMaxWidth().clickable { app.open(Screen.FolderS(f.path)) }.padding(horizontal = 16.dp, vertical = 10.dp),
+                        Modifier.fillMaxWidth().clickable { app.open(Screen.FolderS(f.path)) }.padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(Icons.Rounded.Folder, null, tint = MaterialTheme.colorScheme.primary)
-                        Spacer(Modifier.width(14.dp))
+                        Spacer(Modifier.width(16.dp))
                         Text(f.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text("${f.songs.size}", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -107,7 +107,7 @@ fun SearchScreen(pad: PaddingValues) {
         if (results.albums.isNotEmpty()) {
             item { SectionTitle("Albums") }
             item {
-                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     items(results.albums, key = { it.id }) { a -> AlbumCard(a, Modifier.width(140.dp)) { app.open(Screen.AlbumS(a.id)) } }
                 }
             }
@@ -121,7 +121,7 @@ fun SearchScreen(pad: PaddingValues) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Collage(songs, p.name, Modifier.size(52.dp), RoundedCornerShape(8.dp), 160)
-                    Spacer(Modifier.width(14.dp))
+                    Spacer(Modifier.width(16.dp))
                     Column {
                         Text(p.name, style = MaterialTheme.typography.titleMedium)
                         Text(plural(p.songIds.size, "titre"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

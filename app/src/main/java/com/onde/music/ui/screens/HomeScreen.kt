@@ -68,7 +68,7 @@ fun HomeScreen(pad: PaddingValues) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = pad.calculateBottomPadding() + 24.dp)) {
         item {
             Row(
-                Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 4.dp, top = 14.dp, bottom = 10.dp),
+                Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 4.dp, top = 16.dp, bottom = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
@@ -78,7 +78,7 @@ fun HomeScreen(pad: PaddingValues) {
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                if (scanning) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                if (scanning) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                 IconButton(onClick = { app.open(Screen.History) }) { Icon(Icons.Rounded.History, "Historique") }
                 IconButton(onClick = { app.open(Screen.Settings) }) { Icon(Icons.Rounded.Settings, "Réglages") }
             }
@@ -133,7 +133,7 @@ fun HomeScreen(pad: PaddingValues) {
         if (home.recent.isNotEmpty()) {
             item { SectionTitle("Écoutés récemment", action = "Tout voir") { app.open(Screen.SmartS(SmartKind.RECENT_PLAYED)) } }
             item {
-                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     itemsIndexed(home.recent, key = { _, s -> s.id }) { i, s ->
                         SongCard(s, onClick = { app.player.play(home.recent, i, null, "Écoutés récemment") }, onLong = { app.openSongMenu(s) })
                     }
@@ -144,13 +144,13 @@ fun HomeScreen(pad: PaddingValues) {
         if (playlists.isNotEmpty()) {
             item(key = "playlists-title") { SectionTitle("Tes playlists", action = "Tout voir") { app.selectTab(NavTab.PLAYLISTS) } }
             item(key = "playlists-row") {
-                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     items(playlists, key = { it.id }, contentType = { "playlist-card" }) { p ->
                         val songs = remember(p, lib) { p.songIds.take(16).mapNotNull { lib.byId[it] } }
-                        Column(Modifier.width(152.dp).clip(RoundedCornerShape(19.dp)).background(Surface2)
+                        Column(Modifier.width(152.dp).clip(RoundedCornerShape(20.dp)).background(Surface2)
                             .clickable { app.open(Screen.PlaylistDetail(p.id)) }) {
                             Collage(songs, p.name, Modifier.fillMaxWidth().aspectRatio(1.13f), RoundedCornerShape(0.dp))
-                            Column(Modifier.padding(horizontal = 10.dp, vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 Text(p.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Text(plural(p.songIds.size, "titre"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
@@ -162,7 +162,7 @@ fun HomeScreen(pad: PaddingValues) {
 
         item { SectionTitle("Faits pour toi") }
         item {
-            LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 items(listOf(SmartKind.DAILY_MIX, SmartKind.NEVER_PLAYED, SmartKind.MOST_PLAYED, SmartKind.RECENT_ADDED), key = { it.name }) { k ->
                     MixCard(k) { app.open(Screen.SmartS(k)) }
                 }
@@ -181,7 +181,7 @@ fun HomeScreen(pad: PaddingValues) {
         if (recentAlbums.isNotEmpty()) {
             item { SectionTitle("Ajouts récents", action = "Tout voir") { app.open(Screen.SmartS(SmartKind.RECENT_ADDED)) } }
             item {
-                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     items(recentAlbums, key = { it.id }) { a -> AlbumCard(a, Modifier.width(150.dp)) { app.open(Screen.AlbumS(a.id)) } }
                 }
             }
@@ -192,7 +192,7 @@ fun HomeScreen(pad: PaddingValues) {
         if (rediscover.size >= 4) {
             item { SectionTitle("À redécouvrir") }
             item {
-                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     items(rediscover, key = { it.id }) { a -> AlbumCard(a, Modifier.width(150.dp)) { app.open(Screen.AlbumS(a.id)) } }
                 }
             }
@@ -206,15 +206,15 @@ private fun ResumeCard(title: String, artist: String, art: android.net.Uri?, pla
     val tint = rememberArtColor(art, accent.copy(alpha = 0.42f).compositeOver(Bg))
     val artwork = rememberGlassArtwork(art)
     val press = rememberGlassPress()
-    val shape = RoundedCornerShape(26.dp)
+    val shape = RoundedCornerShape(24.dp)
     Row(
         Modifier.padding(horizontal = 16.dp).fillMaxWidth().glassBounce(press, compression = 0.055f, shape = shape)
             .liquidGlass(shape, tint, raised = true, artwork = artwork)
-            .clickable(interactionSource = press.interactions, indication = null, onClick = onClick).padding(10.dp),
+            .clickable(interactionSource = press.interactions, indication = null, onClick = onClick).padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CrossfadeArtwork(art, title, Modifier.size(64.dp), RoundedCornerShape(19.dp), 192)
+        CrossfadeArtwork(art, title, Modifier.size(64.dp), RoundedCornerShape(20.dp), 192)
         Column(Modifier.weight(1f)) {
             Text(if (playing) "En lecture" else "Reprendre l’écoute", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -272,7 +272,7 @@ private fun QuickTile(title: String, sub: String, kind: SmartKind?, modifier: Mo
             Modifier.size(58.dp).background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)))),
             contentAlignment = Alignment.Center,
         ) { Icon(Icons.Rounded.Shuffle, null, tint = Color.White) }
-        Column(Modifier.padding(horizontal = 10.dp)) {
+        Column(Modifier.padding(horizontal = 12.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(sub, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -281,9 +281,9 @@ private fun QuickTile(title: String, sub: String, kind: SmartKind?, modifier: Mo
 
 @Composable
 private fun MixCard(kind: SmartKind, onClick: () -> Unit) {
-    Column(Modifier.width(150.dp).clip(RoundedCornerShape(14.dp)).clickable(onClick = onClick)) {
-        Box(Modifier.size(150.dp).clip(RoundedCornerShape(14.dp)).background(Brush.linearGradient(kind.colors())).padding(14.dp)) {
-            Icon(kind.icon(), null, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(30.dp))
+    Column(Modifier.width(150.dp).clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick)) {
+        Box(Modifier.size(150.dp).clip(RoundedCornerShape(16.dp)).background(Brush.linearGradient(kind.colors())).padding(16.dp)) {
+            Icon(kind.icon(), null, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(32.dp))
             Text(kind.title, style = MaterialTheme.typography.titleLarge, color = Color.White, modifier = Modifier.align(Alignment.BottomStart))
         }
         Spacer(Modifier.height(8.dp))

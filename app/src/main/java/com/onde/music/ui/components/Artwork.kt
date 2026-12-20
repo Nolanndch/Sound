@@ -125,7 +125,7 @@ fun CrossfadeArtwork(uri: Uri?, seed: String, modifier: Modifier, shape: Shape, 
 
 /** Mosaïque composée des pochettes des albums d'une playlist. */
 @Composable
-fun Collage(songs: List<Song>, seed: String, modifier: Modifier, shape: Shape = RoundedCornerShape(10.dp), px: Int = 360) {
+fun Collage(songs: List<Song>, seed: String, modifier: Modifier, shape: Shape = RoundedCornerShape(12.dp), px: Int = 360) {
     val picks = remember(songs) { songs.distinctBy { it.albumId }.take(4) }
     val tile: @Composable (Song, Modifier, Int) -> Unit = { song, cell, resolution ->
         Artwork(song.uri, song.album, cell, RectangleShape, resolution)

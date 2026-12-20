@@ -36,22 +36,25 @@ val Accents = listOf(
 
 private val base = Typography()
 
+// Chiffres tabulaires : évite le « saut » des durées/stats qui défilent.
+private const val TNUM = "tnum"
+
 val OndeTypography = Typography(
-    displayLarge = base.displayLarge.copy(fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp),
-    displayMedium = base.displayMedium.copy(fontWeight = FontWeight.Black, letterSpacing = (-1.2).sp),
-    displaySmall = base.displaySmall.copy(fontWeight = FontWeight.Black, letterSpacing = (-1).sp),
-    headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.8).sp),
-    headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.6).sp),
+    displayLarge = base.displayLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-1.5).sp, fontFeatureSettings = TNUM),
+    displayMedium = base.displayMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = (-1.2).sp, fontFeatureSettings = TNUM),
+    displaySmall = base.displaySmall.copy(fontWeight = FontWeight.Bold, letterSpacing = (-1).sp, fontFeatureSettings = TNUM),
+    headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.8).sp),
+    headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.6).sp),
     headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.4).sp),
-    titleLarge = base.titleLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp),
-    titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+    titleLarge = base.titleLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp, fontFeatureSettings = TNUM),
+    titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = TNUM),
     titleSmall = base.titleSmall.copy(fontWeight = FontWeight.SemiBold),
     bodyLarge = base.bodyLarge,
     bodyMedium = base.bodyMedium,
     bodySmall = base.bodySmall,
-    labelLarge = base.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-    labelMedium = base.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-    labelSmall = base.labelSmall.copy(fontWeight = FontWeight.Medium),
+    labelLarge = base.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = TNUM),
+    labelMedium = base.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = TNUM),
+    labelSmall = base.labelSmall.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = TNUM),
 )
 
 @Composable
@@ -88,7 +91,7 @@ fun OndeTheme(accent: Color, content: @Composable () -> Unit) {
         colorScheme = scheme,
         typography = OndeTypography,
         shapes = Shapes(
-            small = RoundedCornerShape(10.dp),
+            small = RoundedCornerShape(12.dp),
             medium = RoundedCornerShape(16.dp),
             large = RoundedCornerShape(24.dp),
             extraLarge = RoundedCornerShape(28.dp),

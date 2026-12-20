@@ -72,14 +72,14 @@ fun StatsScreen(pad: PaddingValues) {
                     Text("${if (pct >= 0) "▲" else "▼"} ${kotlin.math.abs(pct)} % vs période précédente",
                         color = if (pct >= 0) Positive else Negative, style = MaterialTheme.typography.labelLarge)
                 }
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(16.dp))
                 Row(Modifier.fillMaxWidth()) {
                     Mini("Écoutes", st.plays.toString(), Modifier.weight(1f))
                     Mini("Titres", st.songs.toString(), Modifier.weight(1f))
                     Mini("Artistes", st.artists.toString(), Modifier.weight(1f))
                     Mini("Jours", st.activeDays.toString(), Modifier.weight(1f))
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(12.dp))
                 Text("En moyenne ${formatListen(st.avgPerDayMs)} par jour", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -153,7 +153,7 @@ private fun Mini(label: String, value: String, modifier: Modifier) {
 private fun StreakCard(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, value: String, modifier: Modifier) {
     Column(modifier.clip(RoundedCornerShape(20.dp)).background(Surface1).padding(16.dp)) {
         Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
         Text(value, style = MaterialTheme.typography.titleLarge)
         Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -161,8 +161,8 @@ private fun StreakCard(icon: androidx.compose.ui.graphics.vector.ImageVector, la
 
 @Composable
 private fun TopRow(rank: Int, uri: android.net.Uri?, title: String, sub: String, trailing: String?, circle: Boolean = false, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("$rank", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.width(30.dp))
+    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("$rank", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.width(32.dp))
         Artwork(uri, title, Modifier.size(48.dp), if (circle) androidx.compose.foundation.shape.CircleShape else RoundedCornerShape(8.dp), px = 160)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
@@ -193,15 +193,15 @@ fun HistoryScreen(pad: PaddingValues) {
                 val today = LocalDate.now()
                 val label = when (day) { today -> "Aujourd'hui"; today.minusDays(1) -> "Hier"; else -> dayFmt.format(day).capitalizeFirst() }
                 Text("$label · ${formatListen(list.sumOf { it.listenedMs })}", style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.padding(start = 16.dp, top = 18.dp, bottom = 6.dp))
+                    modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 8.dp))
             }
             items(list, key = { it.id }) { r ->
                 val song = lib.byId[r.songId]
                 Row(Modifier.fillMaxWidth().clickable(enabled = song != null) { song?.let { app.player.play(listOf(it), 0, false, "Historique") } }
-                    .padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    .padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(timeFmt.format(Instant.ofEpochMilli(r.startedAt).atZone(zone)), style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(48.dp))
-                    Artwork(song?.uri, r.album, Modifier.size(44.dp), RoundedCornerShape(6.dp), px = 160)
+                    Artwork(song?.uri, r.album, Modifier.size(44.dp), RoundedCornerShape(8.dp), px = 160)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(r.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)

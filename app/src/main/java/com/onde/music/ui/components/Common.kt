@@ -81,7 +81,7 @@ fun Pill(text: String, selected: Boolean, onClick: () -> Unit, icon: ImageVector
     val fg = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
     Surface(onClick = onClick, shape = CircleShape, color = bg, contentColor = fg) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (icon != null) { Icon(icon, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)) }
+            if (icon != null) { Icon(icon, null, Modifier.size(16.dp)); Spacer(Modifier.width(8.dp)) }
             Text(text, style = MaterialTheme.typography.labelLarge)
         }
     }
@@ -90,7 +90,7 @@ fun Pill(text: String, selected: Boolean, onClick: () -> Unit, icon: ImageVector
 @Composable
 fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Surface1).padding(18.dp),
+        modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Surface1).padding(16.dp),
         content = content,
     )
 }
@@ -98,7 +98,7 @@ fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> 
 @Composable
 fun PlaybackPulse(
     playing: Boolean,
-    modifier: Modifier = Modifier.size(18.dp),
+    modifier: Modifier = Modifier.size(16.dp),
     color: Color = MaterialTheme.colorScheme.primary,
     announce: Boolean = true,
 ) {
@@ -153,7 +153,7 @@ fun SongRow(
             .clip(rowShape).background(rowColor)
             .then(if (active) Modifier.border(1.dp, accent.copy(alpha = 0.25f), rowShape) else Modifier)
             .combinedClickable(onClick = onClick, onLongClick = onMore)
-            .heightIn(min = 60.dp).padding(start = 8.dp, end = 2.dp, top = 5.dp, bottom = 5.dp),
+            .heightIn(min = 60.dp).padding(start = 8.dp, end = 2.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (number != null) {
@@ -167,9 +167,9 @@ fun SongRow(
                 if (active) Box(
                     Modifier.matchParentSize().clip(artShape).background(Color.Black.copy(alpha = 0.45f)),
                     contentAlignment = Alignment.Center,
-                ) { PlaybackPulse(playing, Modifier.size(21.dp), Color.White) }
+                ) { PlaybackPulse(playing, Modifier.size(20.dp), Color.White) }
             }
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(12.dp))
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
@@ -184,7 +184,7 @@ fun SongRow(
         }
         if (trailing != null) trailing()
         else if (song.duration > 0) Text(
-            formatDuration(song.duration), modifier = Modifier.padding(start = 6.dp),
+            formatDuration(song.duration), modifier = Modifier.padding(start = 8.dp),
             style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -225,7 +225,7 @@ fun ArtistRow(artist: Artist, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Artwork(artist.art, artist.name, Modifier.size(56.dp), CircleShape, px = 160)
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(artist.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
@@ -248,13 +248,13 @@ fun EmptyState(
     onAction: () -> Unit = {},
 ) {
     Column(modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(84.dp).clip(CircleShape).background(Surface2), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(80.dp).clip(CircleShape).background(Surface2), contentAlignment = Alignment.Center) {
             Icon(icon, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.primary)
         }
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(16.dp))
         Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         if (text != null) {
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(8.dp))
             Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         }
         if (action != null) {
@@ -274,7 +274,7 @@ fun SearchField(value: String, onChange: (String) -> Unit, placeholder: String, 
         leadingIcon = { Icon(Icons.Rounded.Search, null) },
         trailingIcon = { if (value.isNotEmpty()) IconButton(onClick = { onChange("") }) { Icon(Icons.Rounded.Close, "Effacer") } },
         singleLine = true,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = TextFieldDefaults.colors(
             focusedContainerColor = Surface2, unfocusedContainerColor = Surface2,
             focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
@@ -298,7 +298,7 @@ fun SeekBar(
     val preview by rememberUpdatedState(onPreview)
     val shown = (drag ?: progress).coerceIn(0f, 1f)
     Box(
-        modifier.fillMaxWidth().height(30.dp)
+        modifier.fillMaxWidth().height(32.dp)
             .pointerInput(Unit) { detectTapGestures { o -> seek((o.x / size.width).coerceIn(0f, 1f)) } }
             .pointerInput(Unit) {
                 detectHorizontalDragGestures(
@@ -313,7 +313,7 @@ fun SeekBar(
             },
         contentAlignment = Alignment.CenterStart,
     ) {
-        Canvas(Modifier.fillMaxWidth().height(18.dp)) {
+        Canvas(Modifier.fillMaxWidth().height(16.dp)) {
             val y = size.height / 2
             val w = size.width
             val stroke = 4.dp.toPx()
@@ -344,13 +344,13 @@ fun VerticalSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifier =
         Canvas(Modifier.fillMaxSize()) {
             val x = size.width / 2
             val h = size.height
-            val pad = 10.dp.toPx()
+            val pad = 12.dp.toPx()
             val usable = h - pad * 2
             fun yOf(v: Float) = pad + usable * (1f - v)
-            val stroke = 6.dp.toPx()
+            val stroke = 8.dp.toPx()
             drawLine(Color.White.copy(alpha = 0.12f * alpha), Offset(x, pad), Offset(x, h - pad), stroke, StrokeCap.Round)
             drawLine(accent.copy(alpha = alpha), Offset(x, yOf(center)), Offset(x, yOf(value)), stroke, StrokeCap.Round)
-            drawCircle(Color.White.copy(alpha = alpha), radius = 9.dp.toPx(), center = Offset(x, yOf(value)))
+            drawCircle(Color.White.copy(alpha = alpha), radius = 8.dp.toPx(), center = Offset(x, yOf(value)))
         }
     }
 }
@@ -367,7 +367,7 @@ fun BarChart(
     val max = (values.maxOrNull() ?: 0L).coerceAtLeast(1L)
     var sel by remember(values) { mutableStateOf<Int?>(null) }
     val accent = MaterialTheme.colorScheme.primary
-    val gap = if (values.size > 16) 2.dp else 6.dp
+    val gap = if (values.size > 16) 2.dp else 8.dp
     Column(modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().height(24.dp)) {
             val i = sel
@@ -396,12 +396,12 @@ fun BarChart(
                 ) {
                     Box(
                         Modifier.fillMaxWidth().fillMaxHeight(f)
-                            .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp)).background(color)
+                            .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp)).background(color)
                     )
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(gap)) {
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(gap)) {
             labels.forEachIndexed { i, l ->
                 Text(
                     if (showLabel(i)) l else "", modifier = Modifier.weight(1f), textAlign = TextAlign.Center,
@@ -420,7 +420,7 @@ fun AlphabetScrubber(modifier: Modifier, onLetter: (Char) -> Unit) {
     val cb by rememberUpdatedState(onLetter)
     Box(modifier) {
         Column(
-            Modifier.width(26.dp).fillMaxHeight().pointerInput(Unit) {
+            Modifier.width(24.dp).fillMaxHeight().pointerInput(Unit) {
                 awaitEachGesture {
                     fun pick(y: Float) {
                         val i = ((y / size.height) * letters.length).toInt().coerceIn(0, letters.lastIndex)
@@ -486,7 +486,7 @@ fun CollectionHeader(
                 }
             }
             art()
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(16.dp))
             Text(
                 title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, maxLines = 2,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 24.dp),
@@ -497,7 +497,7 @@ fun CollectionHeader(
                 color = if (onSubtitleClick != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center, maxLines = 2,
                 modifier = Modifier.padding(horizontal = 24.dp).then(
-                    if (onSubtitleClick != null) Modifier.clip(RoundedCornerShape(6.dp)).clickable(onClick = onSubtitleClick) else Modifier
+                    if (onSubtitleClick != null) Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onSubtitleClick) else Modifier
                 ),
             )
             if (meta != null) {
@@ -516,15 +516,15 @@ fun CollectionActions(songs: List<Song>, source: String, extra: @Composable RowS
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(
                 onClick = { app.player.play(songs, 0, false, source) },
-                enabled = songs.isNotEmpty(), modifier = Modifier.weight(1f).height(50.dp), shape = CircleShape,
+                enabled = songs.isNotEmpty(), modifier = Modifier.weight(1f).height(48.dp), shape = CircleShape,
             ) {
-                Icon(Icons.Rounded.PlayArrow, null); Spacer(Modifier.width(6.dp)); Text("Lecture")
+                Icon(Icons.Rounded.PlayArrow, null); Spacer(Modifier.width(8.dp)); Text("Lecture")
             }
             FilledTonalButton(
                 onClick = { app.player.play(songs, -1, true, source) },
-                enabled = songs.isNotEmpty(), modifier = Modifier.weight(1f).height(50.dp), shape = CircleShape,
+                enabled = songs.isNotEmpty(), modifier = Modifier.weight(1f).height(48.dp), shape = CircleShape,
             ) {
-                Icon(Icons.Rounded.Shuffle, null); Spacer(Modifier.width(6.dp)); Text("Aléatoire")
+                Icon(Icons.Rounded.Shuffle, null); Spacer(Modifier.width(8.dp)); Text("Aléatoire")
             }
         }
         Row(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {

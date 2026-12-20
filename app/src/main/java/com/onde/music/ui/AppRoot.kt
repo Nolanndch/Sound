@@ -133,7 +133,7 @@ private fun Feature(icon: androidx.compose.ui.graphics.vector.ImageVector, text:
         Box(Modifier.size(40.dp).clip(CircleShape).background(Surface2), contentAlignment = Alignment.Center) {
             Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(16.dp))
         Text(text, style = MaterialTheme.typography.bodyMedium)
     }
 }
@@ -253,13 +253,13 @@ private fun SideRail(app: AppController) {
             Column(
                 Modifier.glassBounce(press, compression = 0.10f, shape = RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))
                     .selectable(selected = sel, interactionSource = press.interactions, indication = null, role = Role.Tab) { app.selectTab(t, restoreStack = true) }
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box(
                     Modifier.clip(CircleShape)
                         .background(if (sel) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f) else Color.Transparent)
-                        .padding(horizontal = 18.dp, vertical = 6.dp)
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
                 ) { Icon(t.icon, t.label, tint = if (sel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant) }
                 Spacer(Modifier.height(4.dp))
                 Text(t.label, style = MaterialTheme.typography.labelSmall,
@@ -275,15 +275,15 @@ private fun BottomNav(app: AppController) {
     val selectedIndex = animateFloatAsState(app.tab.ordinal.toFloat(), spring(dampingRatio = 0.53f, stiffness = 320f), label = "Position de la bulle")
     BoxWithConstraints(
         Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 8.dp, end = 8.dp, bottom = 4.dp)
-            .liquidGlass(RoundedCornerShape(26.dp), Surface3).heightIn(min = 60.dp).selectableGroup(),
+            .liquidGlass(RoundedCornerShape(24.dp), Surface3).heightIn(min = 60.dp).selectableGroup(),
     ) {
         val cell = maxWidth / NavTab.entries.size
         val bubbleWidth = minOf(cell - 8.dp, 52.dp).coerceAtLeast(0.dp)
         Box(
             Modifier.offset {
                 val x = cell.toPx() * (selectedIndex.value + 0.5f) - bubbleWidth.toPx() / 2f
-                IntOffset(x.roundToInt(), 6.dp.roundToPx())
-            }.size(width = bubbleWidth, height = 30.dp).liquidGlass(CircleShape, accent, raised = true),
+                IntOffset(x.roundToInt(), 8.dp.roundToPx())
+            }.size(width = bubbleWidth, height = 32.dp).liquidGlass(CircleShape, accent, raised = true),
         )
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             NavTab.entries.forEach { t ->
@@ -294,7 +294,7 @@ private fun BottomNav(app: AppController) {
                 )
                 Column(
                     Modifier.weight(1f).heightIn(min = 60.dp).padding(horizontal = 1.dp)
-                        .glassBounce(press, compression = 0.11f, shape = RoundedCornerShape(18.dp)).clip(RoundedCornerShape(18.dp))
+                        .glassBounce(press, compression = 0.11f, shape = RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))
                         .selectable(selected = sel, interactionSource = press.interactions, indication = null, role = Role.Tab) { app.selectTab(t, restoreStack = true) },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
@@ -324,7 +324,7 @@ private fun MiniPlayer(app: AppController, backdrop: DockBackdrop?) {
     val shape = RoundedCornerShape(25.dp)
     var displacement by remember { mutableStateOf(Offset.Zero) }
     Box(
-        Modifier.padding(horizontal = 8.dp).padding(bottom = 6.dp).widthIn(max = 720.dp).fillMaxWidth().height(66.dp)
+        Modifier.padding(horizontal = 8.dp).padding(bottom = 8.dp).widthIn(max = 720.dp).fillMaxWidth().height(66.dp)
             .pointerInput(app) {
                 var axis: PlayerDragAxis? = null
                 var distance = 0f
@@ -368,7 +368,7 @@ private fun MiniPlayer(app: AppController, backdrop: DockBackdrop?) {
                         }
                         PlayerDragAxis.Vertical -> {
                             distance += delta.y
-                            displacement = Offset(0f, (distance * 0.83f).coerceIn(-128.dp.toPx(), 9.dp.toPx()))
+                            displacement = Offset(0f, (distance * 0.83f).coerceIn(-128.dp.toPx(), 8.dp.toPx()))
                         }
                         null -> Unit
                     }
@@ -387,7 +387,7 @@ private fun MiniPlayer(app: AppController, backdrop: DockBackdrop?) {
             .clip(CircleShape).background(Color.White.copy(alpha = 0.30f)))
         Row(Modifier.fillMaxSize().padding(start = 8.dp, end = 8.dp, bottom = 3.dp), verticalAlignment = Alignment.CenterVertically) {
             CrossfadeArtwork(ps.artUri, ps.album.ifBlank { ps.title }, Modifier.size(46.dp), RoundedCornerShape(15.dp), 160)
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(ps.title, style = MaterialTheme.typography.titleSmall, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(ps.artist, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.7f), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -398,10 +398,10 @@ private fun MiniPlayer(app: AppController, backdrop: DockBackdrop?) {
                     tint = if (liked) MaterialTheme.colorScheme.primary else Color.White)
             }
             GlassIconButton(onClick = { app.player.togglePlay() }, tint = color, modifier = Modifier.size(44.dp), raised = true) {
-                Icon(if (ps.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (ps.isPlaying) "Pause" else "Lecture", tint = Color.White, modifier = Modifier.size(26.dp))
+                Icon(if (ps.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (ps.isPlaying) "Pause" else "Lecture", tint = Color.White, modifier = Modifier.size(24.dp))
             }
         }
-        Box(Modifier.align(Alignment.BottomStart).padding(horizontal = 10.dp).fillMaxWidth().height(2.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f))) {
+        Box(Modifier.align(Alignment.BottomStart).padding(horizontal = 12.dp).fillMaxWidth().height(2.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f))) {
             Box(Modifier.fillMaxWidth(if (dur > 0) (pos.toFloat() / dur).coerceIn(0f, 1f) else 0f).fillMaxHeight().background(Color.White))
         }
     }
